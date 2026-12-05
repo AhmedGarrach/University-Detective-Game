@@ -2,20 +2,25 @@
 
 int main()
 {
-	sf::RenderWindow window( sf::VideoMode( { 200, 200 } ), "SFML works!" );
-	sf::CircleShape shape( 100.f );
-	shape.setFillColor( sf::Color::Green );
+    sf::RenderWindow window(
+        sf::VideoMode({1000, 700}),
+        "CASE CLOSED - Investigation"
+    );
 
-	while ( window.isOpen() )
-	{
-		while ( const std::optional event = window.pollEvent() )
-		{
-			if ( event->is<sf::Event::Closed>() )
-				window.close();
-		}
+    window.setFramerateLimit(60);
 
-		window.clear();
-		window.draw( shape );
-		window.display();
-	}
+    while (window.isOpen())
+    {
+        while (const auto event = window.pollEvent())
+        {
+            if (event->is<sf::Event::Closed>())
+                window.close();
+        }
+
+        window.clear(sf::Color(15, 20, 35));
+
+        window.display();
+    }
+
+    return 0;
 }
