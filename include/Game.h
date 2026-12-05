@@ -4,11 +4,18 @@
 #include <SFML/Graphics.hpp>
 #include "UI.h"
 using namespace sf;
+enum GameState
+{
+    MAIN_MENU,
+    INVESTIGATION,
+    GAME_OVER
+};
 class Game
 {
 private:
     RenderWindow window;
     UI ui;
+    GameState currentState = MAIN_MENU;
 
 public:
     Game();

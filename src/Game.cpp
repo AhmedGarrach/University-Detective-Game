@@ -31,7 +31,28 @@ void Game::handleEvents()
         ui.nextDialogue();
     }
 }
+if (event->is<Event::MouseButtonPressed>())
+{
+    auto mouse = event->getIf<Event::MouseButtonPressed>();
+
+    if (mouse->button == Mouse::Button::Left)
+    {
+        Vector2i pixelPosition = Mouse::getPosition(window);
+
+        Vector2f worldPosition =
+            window.mapPixelToCoords(pixelPosition);
+
+        int result = ui.handleClick(worldPosition);
+
+        if (result == 2)
+            window.close();
+
+        if (result == 1)
+            currentState = INVESTIGATION;
     }
+}
+    }
+    
     
 }
 
@@ -43,7 +64,19 @@ void Game::draw()
 {
     window.clear();
 
-    ui.draw(window);
+    switch (currentState)
+    {
+        case MAIN_MENU:
+            ui.drawMenu(window);
+            break;
+
+        case INVESTIGATION:
+            ui.drawInv(window);
+            break;
+
+        case GAME_OVER:
+            break;
+    }
 
     window.display();
 }

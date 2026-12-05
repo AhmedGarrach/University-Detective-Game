@@ -13,6 +13,13 @@ private:
     Sprite bg; // back ground
     RectangleShape bd; // box de dialogue
     Font font;
+    //pour menu
+    RectangleShape start;
+    RectangleShape exit;
+    Text titleText;
+    Text startText;
+    Text exitText;
+    //pour game
     Text nt;//nt = nom texte
     Text dt;//dt = dialogue texte
     vector<string> dialogue;
@@ -20,7 +27,9 @@ private:
 public:
     UI();
     void nextDialogue();
-    void draw(RenderWindow& window);
+    void drawMenu(RenderWindow& window);
+    void drawInv(RenderWindow& window);
+    int handleClick(Vector2f mousePosition);
 };
 
 #endif
