@@ -1,17 +1,6 @@
-# CMake build files
 build/
 cmake-build-*/
-
-# Compiled files
 *.exe
 *.o
 *.obj
-*.dll
-*.a
-*.lib
-
-# Code Runner output
-src/output/
-
-# IDE files
 .vscode/
