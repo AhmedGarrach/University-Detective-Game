@@ -1,6 +1,7 @@
 #include "Game.h"
 
 using namespace sf;
+using namespace std;
 
 Game::Game()
     : window(VideoMode({1000, 700}), "University Detective"),student1("Alex",{"Hi","I left the library at 8"}),student2("Maria",{"Hi","I was at the library till 9pm"})
@@ -29,7 +30,10 @@ void Game::handleEvents()
 {
     if (event->getIf<Event::KeyPressed>()->code == Keyboard::Key::Space)
     {
-        ui.nextDialogue();
+        if (currentState == INVESTIGATION)
+        {
+            advanceDialogue();
+        }
     }
 }
 if (event->is<Event::MouseButtonPressed>())
@@ -50,12 +54,15 @@ if (event->is<Event::MouseButtonPressed>())
 
         if (result == 1)
             currentState = INVESTIGATION;
+            currentState = INVESTIGATION;
+            currentCharacter = &student1;
+            currentline=0;
+            showCurrentDialogue();
     }
+
 }
-    }
-    
-    
 }
+}    
 
 void Game::update()
 {
@@ -80,6 +87,33 @@ void Game::draw()
     }
 
     window.display();
+}
+void Game::advanceDialogue()
+{
+    if (currentLine + 1 < currentCharacter->getDialogueCount())
+    {
+        currentLine++;
+    }
+    else
+    {
+        if (currentStudent == 0)
+        {
+            currentStudent = 1;
+            currentCharacter = &student2;
+        }
+        else if (currentStudent == 1)
+        {
+            currentStudent = 2;
+            currentCharacter = &student3;
+        }
+        else
+        {
+            return; 
+        }
+        currentLine = 0;
+    }
+
+    showCurrentDialogue();
 }
 void Game::showCurrentDialogue()
 {

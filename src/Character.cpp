@@ -1,6 +1,6 @@
 #include "Character.h"
 using namespace std;
-Character::Character(const string& n,const vector<string>& d): name(n), dialogue(d){}
+Character::Character(const string& n,const vector<string>& d): name(n), dialogue(d),currentexpression(Expression::Happy){}
 
 Character::~Character()
 {
@@ -21,4 +21,13 @@ string Character::getDialogue(int index) const
 int Character::getDialogueCount() const
 {
     return static_cast<int>(dialogue.size());
+}
+void Character::setExpression(Expression expression)
+{
+    currentexpression = expression;
+}
+
+Expression Character::getExpression() const
+{
+    return currentexpression;
 }

@@ -23,12 +23,6 @@ UI::UI():bgtexture("assets/bg1.png"),bg(bgtexture),font("assets/MatchaSquishy.ot
     nt.setFillColor(Color::Blue);
     dt.setPosition({70.f, 550.f});
     dt.setFillColor(Color::Black);
-    dialogue = {
-    "Someone has stolen the examination papers...",
-    "The teacher claims the office was locked.",
-    "Three students were seen near the office.",
-    "Your investigation starts now."};
-    dt.setString(dialogue[ligne]);
 }
 void UI::nextDialogue()
 {

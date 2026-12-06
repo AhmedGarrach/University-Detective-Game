@@ -22,6 +22,7 @@ private:
     Character student3;
     Character* currentCharacter = nullptr;
     int currentline = 0;
+    int currentStudent = 0;
 int currentLine = 0;
 public:
     Game();
@@ -31,6 +32,7 @@ public:
     void update();
     void draw();
     void showCurrentDialogue();
+    void advanceDialogue();
 };
 
 #endif
