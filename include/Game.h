@@ -4,14 +4,15 @@
 #include <SFML/Graphics.hpp>
 #include "UI.h"
 #include "Character.h"
+#include "DialogueLine.h"
 using namespace sf;
 enum GameState
 {
     MAIN_MENU,
     INTRODUCTION,
+    GROUP_DISCUSSION,
+    INVESTIGATION,
     INVESTIGATION_MENU,
-    QUESTIONING,
-    EVIDENCE_MENU,
     GAME_OVER
 };
 class Game
@@ -25,18 +26,19 @@ private:
     Character student2;
     Character student3;
     Character* currentCharacter = nullptr;
-    int currentline = 0;
+    int currentLine = 0;
     int currentStudent = 0;
-int currentLine = 0;
-public:
-    Game();
-
-    void run();
+    vector<DialogueLine> discussion;
+    int discussionLine = 0;
+    void showCurrentDialogue();
+    void showDiscussionLine();
+    void advanceDialogue();
+    void advanceDiscussion();
     void handleEvents();
     void update();
     void draw();
-    void showCurrentDialogue();
-    void advanceDialogue();
+public:
+    Game();
+    void run();
 };
-
 #endif

@@ -4,7 +4,8 @@ using namespace sf;
 using namespace std;
 UI::UI():bgtexture("assets/bg1.png"),bg(bgtexture),font("assets/MatchaSquishy.otf"),titleText(font,"UNIVERSITY DETECTIVE",75),
 startText(font,"START INVESTIGATION",25),exitText(font,"EXIT GAME",25),
-nt(font,"Character 1",28),dt(font, "Hello World!",28),characterTexture(),characterSprite(characterTexture)
+nt(font,"",28),dt(font, "",28),characterTexture(),characterSprite(characterTexture)
+,introTexture("assets/bg2.png"),introBackground(introTexture)
 {
     start.setSize({350.f, 65.f});
     start.setPosition({325.f, 400.f});
@@ -44,7 +45,15 @@ void UI::drawMenu(RenderWindow& window)
     window.draw(startText);
     window.draw(exitText);
 }
-void UI::drawInv(RenderWindow& window)
+void UI::drawIntro(RenderWindow& window)
+{
+    window.draw(introBackground);
+    window.draw(characterSprite);
+    window.draw(bd);
+    window.draw(nt);
+    window.draw(dt);
+}
+void UI::drawDiscussion(RenderWindow& window)
 {
     window.draw(bg);
     window.draw(characterSprite);
@@ -100,7 +109,11 @@ void UI::setCharacterSprite(const std::string& characterName, Expression express
 }
 else if (characterName == "Nour")
 {
-    characterSprite.setPosition({350.f, 120.f});
-    characterSprite.setScale({1.3f, 1.3f});
+    characterSprite.setPosition({360.f, 60.f});
+    characterSprite.setScale({0.46f, 0.46f});
+}else if (characterName == "Malek")
+{
+    characterSprite.setPosition({360.f, 50.f});
+    characterSprite.setScale({0.5f, 0.5f});
 }
 }

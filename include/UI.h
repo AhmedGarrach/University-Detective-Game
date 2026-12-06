@@ -27,11 +27,14 @@ private:
     int ligne=0;
     Texture characterTexture;
     Sprite characterSprite;
+    Texture introTexture;
+    Sprite introBackground;
 public:
     UI();
     void nextDialogue();
     void drawMenu(RenderWindow& window);
-    void drawInv(RenderWindow& window);
+    void drawIntro(RenderWindow& window);
+    void drawDiscussion(RenderWindow& window);
     int handleClick(Vector2f mousePosition);
     void setDialogue(const string& speaker,const string& line);
     void setCharacterSprite(const std::string& characterName,Expression expression);

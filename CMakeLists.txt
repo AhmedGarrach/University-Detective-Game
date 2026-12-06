@@ -18,6 +18,9 @@ add_executable(main
     src/Game.cpp
     src/UI.cpp
     src/Character.cpp
+    src/Evidence.cpp
+    src/PhysicalEvidence.cpp
+    src/TestimonyEvidence.cpp
     )
 target_include_directories(main PRIVATE include)
 target_compile_features(main PRIVATE cxx_std_17)
