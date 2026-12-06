@@ -1,7 +1,10 @@
 #include "UI.h"
-
+#include <iostream>
 using namespace sf;
-UI::UI():bgtexture("assets/bg1.png"),bg(bgtexture),font("assets/MatchaSquishy.otf"),titleText(font,"UNIVERSITY DETECTIVE",75),startText(font,"START INVESTIGATION",25),exitText(font,"EXIT GAME",25),nt(font,"Character 1",28),dt(font, "Hello World!",28)
+using namespace std;
+UI::UI():bgtexture("assets/bg1.png"),bg(bgtexture),font("assets/MatchaSquishy.otf"),titleText(font,"UNIVERSITY DETECTIVE",75),
+startText(font,"START INVESTIGATION",25),exitText(font,"EXIT GAME",25),
+nt(font,"Character 1",28),dt(font, "Hello World!",28),characterTexture(),characterSprite(characterTexture)
 {
     start.setSize({350.f, 65.f});
     start.setPosition({325.f, 400.f});
@@ -44,6 +47,7 @@ void UI::drawMenu(RenderWindow& window)
 void UI::drawInv(RenderWindow& window)
 {
     window.draw(bg);
+    window.draw(characterSprite);
     window.draw(bd);
     window.draw(nt);
     window.draw(dt);
@@ -62,4 +66,41 @@ void UI::setDialogue(const string& speaker,const string& line)
 {
     nt.setString(speaker);
     dt.setString(line);
+}
+void UI::setCharacterSprite(const std::string& characterName, Expression expression)
+{
+    string expressionName;
+    switch (expression)
+    {
+        case Expression::None:
+        return;
+        case Expression::Happy:
+            expressionName = "Happy";
+            break;
+
+        case Expression::Angry:
+            expressionName = "Angry";
+            break;
+
+        case Expression::Sad:
+            expressionName = "Sad";
+            break;
+    }
+    string path = "assets/characters/" + characterName + "/"+ expressionName +".png";
+    if (!characterTexture.loadFromFile(path))
+    {
+        cout << "TEXTURE FAILED!" << endl;
+        return;
+    }
+    characterSprite.setTexture(characterTexture, true);
+    if (characterName == "Karim")
+{
+    characterSprite.setPosition({350.f, 50.f});
+    characterSprite.setScale({0.5f, 0.5f});
+}
+else if (characterName == "Nour")
+{
+    characterSprite.setPosition({350.f, 120.f});
+    characterSprite.setScale({1.3f, 1.3f});
+}
 }

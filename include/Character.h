@@ -6,6 +6,7 @@
 using namespace std;
 enum class Expression
 {
+    None,
     Happy,
     Angry,
     Sad
@@ -15,17 +16,13 @@ class Character
     private:
     string name;
     vector<string> dialogue;
-    Expression currentexpression;
+    vector<Expression> expressions;
     public:
-    Character(const string& n,
-              const vector<string>& d);
-
+    Character(const string& n,const vector<string>& d,const vector<Expression>& e);
     ~Character();
-
     string getName() const;
     string getDialogue(int index) const;
     int getDialogueCount() const;
-    void setExpression(Expression expression);
-    Expression getExpression() const;
+    Expression getExpression(int index) const;
 };
 #endif

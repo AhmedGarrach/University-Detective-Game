@@ -2,14 +2,15 @@
 
 using namespace sf;
 using namespace std;
-
 Game::Game()
-    : window(VideoMode({1000, 700}), "University Detective"),student1("Alex",{"Hi","I left the library at 8"}),student2("Maria",{"Hi","I was at the library till 9pm"})
-    ,student3("Sam",{"Hi","I didn't come today"})
+: window(VideoMode({1000, 700}), "University Detective")
+,student0("Me",{"Recently, Somebody broke into the teacher's office","And took the exam papers","Since I'm the worst at that subject, everybody thinks its me","I have to prove to everyone that it was someone else!"},{Expression::None,Expression::None,Expression::None,Expression::None})
+,student1("Karim",{"Hi","I left the library at 8"},{Expression::Happy,Expression::Angry})
+,student2("Nour",{"Hi","I was at the library till 9pm"},{Expression::Happy,Expression::Sad})
+,student3("Karim",{"Hi","I didn't come today"},{Expression::Sad,Expression::Sad})
 {
     window.setFramerateLimit(60);
 }
-
 void Game::run()
 {
     while (window.isOpen())
@@ -30,7 +31,7 @@ void Game::handleEvents()
 {
     if (event->getIf<Event::KeyPressed>()->code == Keyboard::Key::Space)
     {
-        if (currentState == INVESTIGATION)
+        if (currentState == INTRODUCTION || currentState = INVESTIGATION)
         {
             advanceDialogue();
         }
@@ -55,7 +56,7 @@ if (event->is<Event::MouseButtonPressed>())
         if (result == 1)
             currentState = INVESTIGATION;
             currentState = INVESTIGATION;
-            currentCharacter = &student1;
+            currentCharacter = &student0;
             currentline=0;
             showCurrentDialogue();
     }
@@ -99,17 +100,18 @@ void Game::advanceDialogue()
         if (currentStudent == 0)
         {
             currentStudent = 1;
-            currentCharacter = &student2;
+            currentCharacter = &student1;
         }
         else if (currentStudent == 1)
         {
             currentStudent = 2;
-            currentCharacter = &student3;
+            currentCharacter = &student2;
         }
         else
         {
-            return; 
+            return;
         }
+
         currentLine = 0;
     }
 
@@ -119,9 +121,7 @@ void Game::showCurrentDialogue()
 {
     if (currentCharacter != nullptr)
     {
-        ui.setDialogue(
-            currentCharacter->getName(),
-            currentCharacter->getDialogue(currentLine)
-        );
+        ui.setDialogue(currentCharacter->getName(),currentCharacter->getDialogue(currentLine));
+        ui.setCharacterSprite(currentCharacter->getName(),currentCharacter->getExpression(currentLine));
     }
 }

@@ -4,6 +4,7 @@
 #include <vector>
 #include <string>
 #include <SFML/Graphics.hpp>
+#include "Character.h"
 using namespace sf;
 using namespace std;
 class UI
@@ -24,6 +25,8 @@ private:
     Text dt;//dt = dialogue texte
     vector<string> dialogue;
     int ligne=0;
+    Texture characterTexture;
+    Sprite characterSprite;
 public:
     UI();
     void nextDialogue();
@@ -31,6 +34,7 @@ public:
     void drawInv(RenderWindow& window);
     int handleClick(Vector2f mousePosition);
     void setDialogue(const string& speaker,const string& line);
+    void setCharacterSprite(const std::string& characterName,Expression expression);
 };
 
 #endif

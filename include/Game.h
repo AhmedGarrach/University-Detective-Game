@@ -8,7 +8,10 @@ using namespace sf;
 enum GameState
 {
     MAIN_MENU,
-    INVESTIGATION,
+    INTRODUCTION,
+    INVESTIGATION_MENU,
+    QUESTIONING,
+    EVIDENCE_MENU,
     GAME_OVER
 };
 class Game
@@ -17,6 +20,7 @@ private:
     RenderWindow window;
     UI ui;
     GameState currentState = MAIN_MENU;
+    Character student0;
     Character student1;
     Character student2;
     Character student3;
