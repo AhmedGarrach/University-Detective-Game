@@ -64,3 +64,8 @@ int UI::handleClick(Vector2f mousePosition)
 
     return 0;
 }
+void UI::setDialogue(const string& speaker,const string& line)
+{
+    nt.setString(speaker);
+    dt.setString(line);
+}

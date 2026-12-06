@@ -30,6 +30,7 @@ public:
     void drawMenu(RenderWindow& window);
     void drawInv(RenderWindow& window);
     int handleClick(Vector2f mousePosition);
+    void setDialogue(const string& speaker,const string& line);
 };
 
 #endif

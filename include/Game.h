@@ -3,6 +3,7 @@
 
 #include <SFML/Graphics.hpp>
 #include "UI.h"
+#include "Character.h"
 using namespace sf;
 enum GameState
 {
@@ -16,7 +17,12 @@ private:
     RenderWindow window;
     UI ui;
     GameState currentState = MAIN_MENU;
-
+    Character student1;
+    Character student2;
+    Character student3;
+    Character* currentCharacter = nullptr;
+    int currentline = 0;
+int currentLine = 0;
 public:
     Game();
 
@@ -24,6 +30,7 @@ public:
     void handleEvents();
     void update();
     void draw();
+    void showCurrentDialogue();
 };
 
 #endif

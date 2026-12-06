@@ -3,7 +3,8 @@
 using namespace sf;
 
 Game::Game()
-    : window(VideoMode({1000, 700}), "University Detective")
+    : window(VideoMode({1000, 700}), "University Detective"),student1("Alex",{"Hi","I left the library at 8"}),student2("Maria",{"Hi","I was at the library till 9pm"})
+    ,student3("Sam",{"Hi","I didn't come today"})
 {
     window.setFramerateLimit(60);
 }
@@ -79,4 +80,14 @@ void Game::draw()
     }
 
     window.display();
+}
+void Game::showCurrentDialogue()
+{
+    if (currentCharacter != nullptr)
+    {
+        ui.setDialogue(
+            currentCharacter->getName(),
+            currentCharacter->getDialogue(currentLine)
+        );
+    }
 }
